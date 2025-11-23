@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复古电视机</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="/assets/index-73c2f60b.css">
+</head>
+<body>
+    <div class="container">
+        <svg id="tv-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- 电视机外壳 -->
+            <rect x="100" y="50" width="600" height="500" rx="20" fill="#333" stroke="#000" stroke-width="4"/>
+            
+            <!-- 屏幕边框 -->
+            <rect x="150" y="100" width="500" height="350" rx="10" fill="#111" stroke="#222" stroke-width="8"/>
+            
+            <!-- 屏幕内容容器 -->
+            <foreignObject x="160" y="110" width="480" height="330" id="screen-container">
+                <div id="screen-content">
+                    <!-- 静态雪花效果 -->
+                    <div id="snow" class="snow"></div>
+                    
+                    <!-- 视频播放器 -->
+                    <video id="tv-video" class="tv-video" hidden>
+                        <source src="" type="video/mp4">
+                    </video>
+                    
+                    <!-- 自定义内容区域 -->
+                    <div id="custom-content" class="custom-content" hidden></div>
+                </div>
+            </foreignObject>
+            
+            <!-- 电视机底座 -->
+            <rect x="250" y="470" width="300" height="80" rx="10" fill="#333" stroke="#000" stroke-width="4"/>
+            <rect x="300" y="520" width="200" height="30" rx="5" fill="#222" stroke="#000" stroke-width="2"/>
+            
+            <!-- 电源按钮 -->
+            <circle cx="200" cy="420" r="15" fill="#555" stroke="#222" stroke-width="2" id="power-btn" class="btn"/>
+            <circle cx="200" cy="420" r="8" fill="#ff4444" id="power-indicator" opacity="0.3"/>
+            
+            <!-- 频道旋钮 -->
+            <circle cx="300" cy="420" r="20" fill="#666" stroke="#222" stroke-width="2" id="channel-knob" class="knob"/>
+            <line x1="300" y1="395" x2="300" y2="405" stroke="#333" stroke-width="3" id="channel-indicator"/>
+            <text x="300" y="460" text-anchor="middle" fill="#fff" font-size="12">频道</text>
+            
+            <!-- 音量旋钮 -->
+            <circle cx="500" cy="420" r="20" fill="#666" stroke="#222" stroke-width="2" id="volume-knob" class="knob"/>
+            <line x1="500" y1="395" x2="500" y2="405" stroke="#333" stroke-width="3" id="volume-indicator"/>
+            <text x="500" y="460" text-anchor="middle" fill="#fff" font-size="12">音量</text>
+            
+            <!-- 亮度旋钮 -->
+            <circle cx="600" cy="420" r="20" fill="#666" stroke="#222" stroke-width="2" id="brightness-knob" class="knob"/>
+            <line x1="600" y1="395" x2="600" y2="405" stroke="#333" stroke-width="3" id="brightness-indicator"/>
+            <text x="600" y="460" text-anchor="middle" fill="#fff" font-size="12">亮度</text>
+            
+            <!-- 天线 -->
+            <line x1="400" y1="50" x2="400" y2="10" stroke="#444" stroke-width="3"/>
+            <line x1="380" y1="30" x2="420" y2="30" stroke="#444" stroke-width="3"/>
+            <line x1="390" y1="20" x2="410" y2="20" stroke="#444" stroke-width="3"/>
+            
+            <!-- 品牌标志 -->
+            <text x="400" y="495" text-anchor="middle" fill="#666" font-size="16" font-weight="bold">RETRO TV</text>
+        </svg>
+        
+        <!-- 视频列表 -->
+        <div class="video-list">
+            <h3>视频列表</h3>
+            <ul id="video-list">
+                <li data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4">Big Buck Bunny</li>
+                <li data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4">Elephants Dream</li>
+                <li data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4">For Bigger Blazes</li>
+                <li data-video="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4">For Bigger Escapes</li>
+            </ul>
+        </div>
+        
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <h3>控制面板</h3>
+            <button id="play-btn">播放</button>
+            <button id="pause-btn">暂停</button>
+            <button id="stop-btn">停止</button>
+            <input type="range" id="volume-slider" min="0" max="100" value="50">
+            <label for="volume-slider">音量</label>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "retro-tv-svg",
+  "version": "1.0.0",
+  "description": "一个基于纯SVG技术实现的复古电视机效果",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "svg",
+    "retro",
+    "tv",
+    "animation",
+    "gsap"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^4.4.9"
+  }
+}
