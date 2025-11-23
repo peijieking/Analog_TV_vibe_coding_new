@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+#tv-svg {
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    background: #222;
+    padding: 20px;
+}
+
+/* 屏幕内容样式 */
+#screen-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+/* 雪花效果 */
+.snow {
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 40px 70px, white, transparent),
+        radial-gradient(1px 1px at 90px 40px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(2px 2px at 160px 30px, white, transparent),
+        radial-gradient(1px 1px at 200px 60px, white, transparent),
+        radial-gradient(1px 1px at 240px 90px, white, transparent),
+        radial-gradient(2px 2px at 260px 20px, white, transparent),
+        radial-gradient(1px 1px at 300px 70px, white, transparent),
+        radial-gradient(1px 1px at 330px 40px, white, transparent),
+        radial-gradient(2px 2px at 370px 80px, white, transparent),
+        radial-gradient(1px 1px at 410px 30px, white, transparent),
+        radial-gradient(1px 1px at 450px 60px, white, transparent),
+        radial-gradient(2px 2px at 480px 90px, white, transparent);
+    background-repeat: repeat;
+    background-size: 500px 500px;
+    animation: snowfall 0.5s linear infinite;
+    filter: contrast(1.2) brightness(1.5);
+}
+
+@keyframes snowfall {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    100% {
+        background-position: 50px 50px, 100px 100px, 150px 150px, 200px 200px, 250px 250px, 300px 300px, 350px 350px, 400px 400px, 450px 450px, 500px 500px, 550px 550px, 600px 600px, 650px 650px, 700px 700px;
+    }
+}
+
+/* 视频播放器样式 */
+.tv-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(30%) contrast(1.2) brightness(0.9);
+}
+
+/* 自定义内容区域 */
+.custom-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(45deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 按钮和旋钮样式 */
+.btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.knob {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.knob:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* 视频列表样式 */
+.video-list {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    width: 100%;
+    max-width: 800px;
+}
+
+.video-list h3 {
+    margin-bottom: 15px;
+    color: #ffd700;
+    text-align: center;
+}
+
+.video-list ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.video-list li {
+    background: #333;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #555;
+}
+
+.video-list li:hover {
+    background: #555;
+    border-color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 控制面板样式 */
+.control-panel {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-panel h3 {
+    width: 100%;
+    margin-bottom: 15px;
+    color: #ffd700;
+    text-align: center;
+}
+
+.control-panel button {
+    background: #333;
+    color: white;
+    border: 2px solid #555;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.control-panel button:hover {
+    background: #555;
+    border-color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel input[type="range"] {
+    width: 150px;
+    cursor: pointer;
+}
+
+.control-panel label {
+    margin-left: 5px;
+}
+
+/* 复古滤镜效果 */
+.retro-filter {
+    filter: sepia(30%) contrast(1.2) brightness(0.9) saturate(1.1);
+}
+
+/* 扫描线效果 */
+.scan-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* 信号干扰效果 */
+.signal-interference {
+    animation: signalGlitch 0.1s ease-in-out infinite alternate;
+}
+
+@keyframes signalGlitch {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(1px) translateY(1px);
+    }
+    50% {
+        transform: translateX(-1px) translateY(-1px);
+    }
+    75% {
+        transform: translateX(1px) translateY(-1px);
+    }
+    100% {
+        transform: translateX(-1px) translateY(1px);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    #tv-svg {
+        padding: 10px;
+    }
+    
+    .video-list ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-panel {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .control-panel input[type="range"] {
+        width: 200px;
+    }
+}
